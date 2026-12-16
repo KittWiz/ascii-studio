@@ -2,6 +2,10 @@
 
 Desktop real-time **ASCII, Halftone, Dither & Shader Studio** for images, animated GIFs, and videos — built with **Electron + React + TypeScript + Canvas**.
 
+![ASCII Studio — Halftone Preview](docs/preview-halftone.jpg)
+
+![ASCII Studio — Animated GIF Matrix Rain Preview](docs/preview-matrix-gif.jpg)
+
 ## Features
 
 - **20 Real-time Styles** across 4 categories:
