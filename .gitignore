@@ -7,6 +7,7 @@ release/
 out/
 src-tauri/target/
 tauri-test/
+tauri-test-linux/
 
 # Logs & OS files
 *.log

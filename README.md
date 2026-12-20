@@ -1,6 +1,6 @@
 # ASCII Studio
 
-Desktop real-time **ASCII, Halftone, Dither & Shader Studio** for images, animated GIFs, and videos — built with **Electron + React + TypeScript + Canvas**.
+Desktop real-time **ASCII, Halftone, Dither & Shader Studio** for images, animated GIFs, and videos — built with **Tauri v2 + React + TypeScript + Canvas** (~1.3 MB installer / ~3.5 MB portable).
 
 ![ASCII Studio — Halftone Preview](docs/preview-halftone.jpg)
 
@@ -31,7 +31,7 @@ Desktop real-time **ASCII, Halftone, Dither & Shader Studio** for images, animat
 
 ## Download
 
-Grab the latest Windows installer (`ASCII Studio Setup 1.0.0.exe`) from the **[Releases](../../releases)** page.
+Grab the latest **Windows** (`~1.3 MB` installer or `~3.5 MB` portable `.exe`) and **Linux** (`.AppImage` / `.deb`) builds from the **[Releases](../../releases)** page.
 
 ## Development
 
