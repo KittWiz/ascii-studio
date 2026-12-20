@@ -2,11 +2,26 @@ import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import { EditorState, MediaSource } from '../types/editor';
 import { extractAsciiGrid, renderFrame } from './renderer';
 
+function isTauriEnv(): boolean {
+  return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+}
+
 function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 async function saveText(defaultPath: string, extName: string, ext: string, content: string): Promise<boolean> {
+  if (isTauriEnv()) {
+    const { save } = await import('@tauri-apps/plugin-dialog');
+    const { writeTextFile } = await import('@tauri-apps/plugin-fs');
+    const filePath = await save({
+      defaultPath,
+      filters: [{ name: extName, extensions: [ext] }],
+    });
+    if (!filePath) return false;
+    await writeTextFile(filePath, content);
+    return true;
+  }
   if (window.electronAPI?.saveTextFile) {
     const res = await window.electronAPI.saveTextFile({
       defaultPath,
@@ -26,6 +41,18 @@ async function saveText(defaultPath: string, extName: string, ext: string, conte
 }
 
 async function saveBlob(defaultPath: string, extName: string, ext: string, blob: Blob): Promise<boolean> {
+  if (isTauriEnv()) {
+    const { save } = await import('@tauri-apps/plugin-dialog');
+    const { writeFile } = await import('@tauri-apps/plugin-fs');
+    const filePath = await save({
+      defaultPath,
+      filters: [{ name: extName, extensions: [ext] }],
+    });
+    if (!filePath) return false;
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    await writeFile(filePath, bytes);
+    return true;
+  }
   if (window.electronAPI?.saveBinaryFile) {
     const base64 = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
